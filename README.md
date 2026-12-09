@@ -6,8 +6,6 @@ temperature and proximity sensing â€” while the other handles the driver
 interface. Faults are recorded to external EEPROM so they survive a power
 cycle, which is the point of the whole exercise.
 
-> Embedded Systems Diploma project â€” Edges For Training.
-
 ---
 
 ## Architecture
