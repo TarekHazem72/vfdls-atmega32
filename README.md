@@ -12,20 +12,6 @@ cycle, which is the point of the whole exercise.
 
 ## Architecture
 
-```
-        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”                â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-        â”‚      HMI ECU        â”‚     UART       â”‚    CONTROL ECU      â”‚
-        â”‚    (ATmega32)       â”‚â—„â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–ºâ”‚     (ATmega32)      â”‚
-        â”‚                     â”‚  9600 baud     â”‚                     â”‚
-        â”‚  â€¢ 4x4 Keypad       â”‚                â”‚  â€¢ 2x Window motors â”‚
-        â”‚  â€¢ 16x2 LCD         â”‚  Commands â”€â”€â”€â–º â”‚  â€¢ LM35 (ADC)       â”‚
-        â”‚  â€¢ Timer1 CTC tick  â”‚  â—„â”€â”€â”€ Data     â”‚  â€¢ Ultrasonic (ICU) â”‚
-        â”‚                     â”‚                â”‚  â€¢ EEPROM (I2C)     â”‚
-        â”‚  Issues commands    â”‚                â”‚  Reads sensors,     â”‚
-        â”‚  Displays results   â”‚                â”‚  logs faults        â”‚
-        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜                â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-```
-
 Splitting the system this way means the control ECU can keep sampling sensors
 and driving motors on a tight loop without ever being blocked by LCD writes or
 waiting on keypad input â€” a display refresh in the same loop as a motor control
@@ -126,10 +112,3 @@ Each ECU is a separate build.
 4. Build each to produce its own `.hex`.
 5. Open `final_project.pdsprj` in Proteus, load each `.hex` into its
    corresponding ATmega32, and run.
-
----
-
-## Author
-
-**Youssef Yassin** â€” Electrical & Electronics Engineering
-[LinkedIn](https://linkedin.com/in/youssef-el-bendary/)
